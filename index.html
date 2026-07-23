@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ketlen Vargas — Treino, saúde e constância</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1712;
+    --ink-2:#241E17;
+    --paper:#F3EEE2;
+    --paper-dim:#E7E0CF;
+    --cream-text:#E8E1D2;
+    --orange:#FF6A2B;
+    --sage:#93A876;
+    --wine:#7C2432;
+    --line:rgba(232,225,210,0.16);
+    --line-dark:rgba(27,23,18,0.12);
+    --disp:'Anton', sans-serif;
+    --body:'Manrope', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  ::selection{background:var(--orange);color:var(--ink);}
+
+  a:focus-visible,
+  button:focus-visible{
+    outline:3px solid var(--orange);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,238,226,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-badge{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--disp); font-size:15px; letter-spacing:0.5px;
+    transform:rotate(-4deg);
+  }
+  .brand-name{
+    font-family:var(--disp); font-size:16px; letter-spacing:1px;
+  }
+  .nav-right{display:flex; align-items:center; gap:16px;}
+  .handle{
+    font-family:var(--mono); font-size:12.5px; color:var(--ink);
+    opacity:0.65; display:none;
+  }
+  @media (min-width:640px){ .handle{display:inline;} }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--body); font-weight:700; font-size:14.5px;
+    padding:12px 22px; border-radius:999px;
+    text-decoration:none; border:2px solid transparent;
+    cursor:pointer; transition:transform 0.18s ease, box-shadow 0.18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--orange); color:var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .btn-primary:hover{box-shadow:6px 6px 0 var(--ink);}
+  .btn-primary:active{transform:translateY(0); box-shadow:2px 2px 0 var(--ink);}
+  .btn-ghost{
+    background:transparent; border-color:var(--ink);
+    color:var(--ink); padding:10px 20px;
+  }
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+  .btn-sm{padding:9px 16px; font-size:13px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink); color:var(--cream-text);
+    position:relative; overflow:hidden;
+    padding:64px 0 0;
+  }
+  .hero-inner{
+    max-width:1180px; margin:0 auto; padding:0 32px 56px;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px;
+    align-items:end;
+  }
+  @media (max-width:900px){ .hero-inner{grid-template-columns:1fr; gap:36px;} }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--orange);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:2px; background:var(--orange);
+  }
+  .hero h1{
+    font-family:var(--disp); text-transform:uppercase;
+    font-size:clamp(42px, 6.6vw, 84px);
+    line-height:0.96; letter-spacing:0.5px;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:normal; color:var(--orange);}
+  .hero p.lede{
+    font-size:17.5px; color:var(--cream-text); opacity:0.82;
+    max-width:46ch; margin-bottom:32px;
+  }
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:8px;}
+  .hero-ctas .btn-ghost{border-color:var(--cream-text); color:var(--cream-text);}
+  .hero-ctas .btn-ghost:hover{background:var(--cream-text); color:var(--ink);}
+
+  /* pulse / signature graphic */
+  .pulse-card{
+    background:var(--ink-2); border:1px solid var(--line);
+    border-radius:18px; padding:24px;
+  }
+  .pulse-label{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:1.5px;
+    text-transform:uppercase; opacity:0.6; margin-bottom:14px;
+    display:flex; justify-content:space-between;
+  }
+  .pulse-svg{width:100%; height:70px; overflow:visible;}
+  .pulse-path{
+    fill:none; stroke:var(--sage); stroke-width:2.5;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:340; stroke-dashoffset:340;
+    animation:draw 3.2s ease-in-out infinite;
+  }
+  @keyframes draw{
+    0%{stroke-dashoffset:340;}
+    45%{stroke-dashoffset:0;}
+    100%{stroke-dashoffset:-340;}
+  }
+  .streak-row{display:flex; gap:6px; margin-top:18px;}
+  .streak-sq{
+    width:100%; aspect-ratio:1; border-radius:4px;
+    background:var(--line);
+  }
+  .streak-sq.on{background:var(--sage);}
+  .streak-caption{
+    font-family:var(--mono); font-size:11px; opacity:0.55; margin-top:10px;
+  }
+
+  /* ---------- PILARES ---------- */
+  section.pilares{padding:100px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .kicker{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:2.5px;
+    text-transform:uppercase; color:var(--wine); margin-bottom:12px;
+  }
+  .section-head h2{
+    font-family:var(--disp); text-transform:uppercase;
+    font-size:clamp(30px, 4vw, 46px); line-height:1.02;
+  }
+  .section-head p{margin-top:14px; font-size:16px; opacity:0.72; max-width:52ch;}
+
+  .pilar-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--ink); border:1px solid var(--ink);
+    border-radius:16px; overflow:hidden;
+  }
+  @media (max-width:800px){ .pilar-grid{grid-template-columns:1fr;} }
+  .pilar{
+    background:var(--paper); padding:38px 30px;
+    transition:background 0.25s ease;
+  }
+  .pilar:hover{background:var(--paper-dim);}
+  .pilar-num{
+    font-family:var(--mono); font-size:12.5px; opacity:0.5; margin-bottom:22px;
+  }
+  .pilar h3{
+    font-family:var(--disp); font-size:24px; text-transform:uppercase;
+    letter-spacing:0.5px; margin-bottom:12px;
+  }
+  .pilar p{font-size:15px; opacity:0.75;}
+
+  /* ---------- DESTAQUES (post mockups) ---------- */
+  section.destaques{
+    padding:0 0 100px; background:var(--paper);
+  }
+  .post-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;
+  }
+  @media (max-width:900px){ .post-grid{grid-template-columns:repeat(2, 1fr);} }
+  .post{
+    border-radius:14px; aspect-ratio:4/5;
+    padding:16px; display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden; color:var(--paper);
+  }
+  .post::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(155deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 100%);
+  }
+  .post-tag, .post-cap{position:relative; z-index:1;}
+  .post-tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:1.5px;
+    text-transform:uppercase; align-self:flex-start;
+    background:rgba(27,23,18,0.35); padding:5px 10px; border-radius:999px;
+    backdrop-filter:blur(4px);
+  }
+  .post-cap{font-family:var(--disp); font-size:19px; text-transform:uppercase; line-height:1.05;}
+  .p1{background:linear-gradient(160deg, var(--orange), #C23E12);}
+  .p2{background:linear-gradient(160deg, var(--sage), #5C7048);}
+  .p3{background:linear-gradient(160deg, var(--wine), #4C1420);}
+  .p4{background:linear-gradient(160deg, #3A342A, var(--ink));}
+
+  /* ---------- CONSTANCIA (dark signature section) ---------- */
+  section.constancia{
+    background:var(--ink); color:var(--cream-text);
+    padding:100px 0; overflow:hidden;
+  }
+  .constancia-inner{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .constancia-inner{grid-template-columns:1fr;} }
+  .constancia h2{
+    font-family:var(--disp); text-transform:uppercase;
+    font-size:clamp(30px, 4.2vw, 48px); line-height:1.02; margin-bottom:20px;
+  }
+  .constancia h2 em{font-style:normal; color:var(--orange);}
+  .constancia p{opacity:0.75; font-size:16px; max-width:48ch; margin-bottom:26px;}
+
+  .heat{
+    display:grid; grid-template-columns:repeat(13, 1fr); gap:5px;
+  }
+  .heat span{
+    aspect-ratio:1; border-radius:3px; background:var(--line);
+  }
+  .heat-caption{
+    display:flex; justify-content:space-between; margin-top:14px;
+    font-family:var(--mono); font-size:11px; opacity:0.5;
+  }
+
+  /* ---------- CTA FINAL ---------- */
+  section.cta-final{
+    padding:110px 0; text-align:center; background:var(--paper);
+  }
+  .cta-final h2{
+    font-family:var(--disp); text-transform:uppercase;
+    font-size:clamp(36px, 7vw, 76px); line-height:0.96;
+    margin-bottom:20px;
+  }
+  .cta-final h2 em{font-style:normal; color:var(--orange);}
+  .cta-final p{font-size:17px; opacity:0.75; max-width:44ch; margin:0 auto 34px;}
+  .cta-row{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink); color:var(--cream-text);
+    padding:38px 0; border-top:1px solid var(--line);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:14px;
+    font-family:var(--mono); font-size:12.5px; opacity:0.6;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-badge">KV</div>
+      <span class="brand-name">KETLEN VARGAS</span>
+    </div>
+    <div class="nav-right">
+      <span class="handle">@ketlenvargas_personal</span>
+      <a class="btn btn-primary btn-sm" href="https://instagram.com/ketlenvargas_personal" target="_blank" rel="noopener">Seguir</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Treino · Saúde · Constância</div>
+      <h1>Seu corpo<br>aguenta mais<br><em>do que você pensa.</em></h1>
+      <p class="lede">Conteúdo direto sobre treino funcional, alimentação sem neura e hábitos que ficam. Sem fórmula mágica — só o que funciona de verdade, todo dia.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://instagram.com/ketlenvargas_personal" target="_blank" rel="noopener">Seguir no Instagram →</a>
+        <a class="btn btn-ghost" href="#pilares">Ver conteúdo</a>
+      </div>
+    </div>
+
+    <div class="pulse-card">
+      <div class="pulse-label"><span>Ritmo da semana</span><span>@ketlenvargas_personal</span></div>
+      <svg class="pulse-svg" viewBox="0 0 300 70" preserveAspectRatio="none">
+        <path class="pulse-path" d="M0,35 L60,35 L75,10 L90,58 L105,20 L120,35 L180,35 L195,12 L210,55 L225,35 L300,35" />
+      </svg>
+      <div class="streak-row">
+        <div class="streak-sq on"></div>
+        <div class="streak-sq on"></div>
+        <div class="streak-sq"></div>
+        <div class="streak-sq on"></div>
+        <div class="streak-sq on"></div>
+        <div class="streak-sq on"></div>
+        <div class="streak-sq"></div>
+      </div>
+      <div class="streak-caption">constância &gt; perfeição</div>
+    </div>
+  </div>
+</section>
+
+<section class="pilares" id="pilares">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">O que tem por lá</div>
+      <h2>Três frentes, um objetivo</h2>
+      <p>Conteúdo pensado pra caber na vida real — não numa rotina perfeita que só existe na teoria.</p>
+    </div>
+    <div class="pilar-grid">
+      <div class="pilar">
+        <div class="pilar-num">01</div>
+        <h3>Treinos</h3>
+        <p>Séries funcionais pra fazer em casa, na academia ou no meio da correria — sem precisar de equipamento caro.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-num">02</div>
+        <h3>Nutrição</h3>
+        <p>Alimentação prática, sem dieta da moda e sem culpa. Comida de verdade que sustenta o treino.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-num">03</div>
+        <h3>Mentalidade</h3>
+        <p>Constância importa mais que intensidade. Ideias pra manter o hábito nas semanas difíceis também.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="destaques">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Direto do feed</div>
+      <h2>Um gostinho do conteúdo</h2>
+    </div>
+    <div class="post-grid">
+      <div class="post p1"><span class="post-tag">Reel</span><span class="post-cap">Treino de 15min</span></div>
+      <div class="post p2"><span class="post-tag">Carrossel</span><span class="post-cap">Prato pós-treino</span></div>
+      <div class="post p3"><span class="post-tag">Story</span><span class="post-cap">Rotina real</span></div>
+      <div class="post p4"><span class="post-tag">Reel</span><span class="post-cap">Sem desculpa</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="constancia">
+  <div class="wrap constancia-inner">
+    <div>
+      <h2>Aparecer todo dia <em>é o treino</em> mais difícil.</h2>
+      <p>O corpo muda com repetição, não com perfeição. Por isso o conteúdo sai toda semana — pra lembrar que dá pra continuar mesmo nos dias ruins.</p>
+      <a class="btn btn-primary" href="https://instagram.com/ketlenvargas_personal" target="_blank" rel="noopener">Acompanhar no Instagram →</a>
+    </div>
+    <div>
+      <div class="heat" id="heat"></div>
+      <div class="heat-caption"><span>13 semanas atrás</span><span>hoje</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <h2>Bora treinar <em>junto?</em></h2>
+    <p>Segue lá pra receber treino, dica de alimentação e um empurrão pra constância toda semana.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://instagram.com/ketlenvargas_personal" target="_blank" rel="noopener">Seguir @ketlenvargas_personal →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Ketlen Vargas</span>
+    <span>@ketlenvargas_personal</span>
+  </div>
+</footer>
+
+<script>
+  // fills the heatmap grid with varied opacity squares to suggest a posting/training streak
+  (function(){
+    var heat = document.getElementById('heat');
+    var rows = 7, cols = 13;
+    for(var i=0;i<rows*cols;i++){
+      var sq = document.createElement('span');
+      var r = Math.random();
+      if(r > 0.55){
+        sq.style.background = 'var(--sage)';
+        sq.style.opacity = (0.4 + Math.random()*0.6).toFixed(2);
+      }
+      heat.appendChild(sq);
+    }
+  })();
+</script>
+
+</body>
+</html>
